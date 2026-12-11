@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodee Cafe</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="coffee-cup">☕</div>
+            <p>Brewing your experience...</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-bag-shopping"></i> Your Order</h2>
+            <button onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">Your cart is empty</p>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display:none">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">P 0</span>
+            </div>
+            <button class="checkout-btn">Checkout <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header" id="home">
+        <nav id="navbar">
+            <a href="#home" class="logo">Rodee Cafe <span>.</span></a>
+            <div class="links" id="nav">
+                <a href="#home">Home</a>
+                <a href="#Menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <div class="fas fa-bars" id="menu-btn" onclick="openmenu()"></div>
+                <div class="fa-solid fa-xmark" id="close" onclick="closemenu()"></div>
+            </div>
+        </nav>
+
+        <div class="content">
+            <p class="hero-tag">&#9830; Premium Coffee Experience &#9830;</p>
+            <h1 class="hero-title">
+                Start Your Day<br>
+                With <em class="hero-highlight">A Coffee</em>
+            </h1>
+            <p class="hero-sub">Every cup tells a story — let yours begin here.</p>
+            <div class="hero-btns">
+                <a href="#Menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#about" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="Menu" id="Menu">
+        <div class="section-header">
+            <p class="section-tag">Our Offerings</p>
+            <h2>Explore Our <span>Menu</span></h2>
+            <p class="section-desc">Handcrafted beverages made with the finest beans from around the world.</p>
+        </div>
+        <div class="menu-grid">
+
+            <div class="menu-item reveal" data-name="Espresso" data-price="150">
+                <div class="menu-img-wrap">
+                    <img src="img/expresso.webp" alt="Espresso coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Espresso</h3>
+                        <h3 class="price">P 150</h3>
+                    </div>
+                    <p>Concentrated coffee brewed by forcing hot water under high pressure through finely ground beans.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Cappuccino" data-price="180">
+                <div class="menu-img-wrap">
+                    <img src="img/copiccino.jpg" alt="Cappuccino coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Cappuccino</h3>
+                        <h3 class="price">P 180</h3>
+                    </div>
+                    <p>Espresso and steamed milk, topped with a luxurious layer of rich frothed milk.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Latte" data-price="165">
+                <div class="menu-img-wrap">
+                    <img src="img/lattee.jpg" alt="Latte coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Latte</h3>
+                        <h3 class="price">P 165</h3>
+                    </div>
+                    <p>Rich espresso and creamy steamed milk — smooth, indulgent, and perfectly balanced.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Caffè Macchiato" data-price="185">
+                <div class="menu-img-wrap">
+                    <img src="img/machiato.webp" alt="Caffe Macchiato coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Caffè Macchiato</h3>
+                        <h3 class="price">P 185</h3>
+                    </div>
+                    <p>Espresso "stained" with a dollop of steamed milk for a harmonious, bold balance.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Hot Ginger Coffee" data-price="185">
+                <div class="menu-img-wrap">
+                    <img src="img/ginger.jpg" alt="Hot Ginger Coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Hot Ginger Coffee</h3>
+                        <h3 class="price">P 185</h3>
+                    </div>
+                    <p>Warming coffee with the spiciness of ginger — unique, bold, and comforting.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Dark Chocolate Mocha" data-price="185">
+                <div class="menu-img-wrap">
+                    <img src="img/mocha.webp" alt="Dark Chocolate Mocha coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Dark Chocolate Mocha</h3>
+                        <h3 class="price">P 185</h3>
+                    </div>
+                    <p>Rich dark chocolate with smooth espresso — bittersweet, velvety, and decadent.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Americano" data-price="155">
+                <div class="menu-img-wrap">
+                    <img src="img/americano.jpg" alt="Americano coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Americano</h3>
+                        <h3 class="price">P 155</h3>
+                    </div>
+                    <p>Espresso diluted with hot water — bold, clean, and classically smooth.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Pumpkin Spice Coffee" data-price="155">
+                <div class="menu-img-wrap">
+                    <img src="img/pumpkin.jpg" alt="Pumpkin Spice coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Pumpkin Spice Coffee</h3>
+                        <h3 class="price">P 155</h3>
+                    </div>
+                    <p>Seasonal coffee with warm pumpkin spice flavors — cozy, aromatic, and satisfying.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Caramel Latte" data-price="155">
+                <div class="menu-img-wrap">
+                    <img src="img/caramel.webp" alt="Caramel Latte coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Caramel Latte</h3>
+                        <h3 class="price">P 155</h3>
+                    </div>
+                    <p>Espresso, steamed milk, and rich caramel syrup — sweet, creamy, and irresistible.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item reveal" data-name="Affogato Coffee" data-price="155">
+                <div class="menu-img-wrap">
+                    <img src="img/affogato.jpg" alt="Affogato coffee">
+                    <div class="menu-overlay">
+                        <button class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="details-sub">
+                        <h3>Affogato Coffee</h3>
+                        <h3 class="price">P 155</h3>
+                    </div>
+                    <p>Hot espresso poured over creamy gelato — a delightful coffee dessert experience.</p>
+                    <button class="buy-btn" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="image"></div>
+            <div class="about-content reveal">
+                <p class="section-tag">Our Story</p>
+                <h1>What makes our coffee special?</h1>
+                <h3>Carefully sourced beans. Expertly crafted cups. Unforgettable moments.</h3>
+                <p>We source only the highest quality beans from sustainable farms around the world. Our expert baristas craft each cup with precision and passion — delivering a truly exceptional coffee experience.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h2>10+</h2>
+                        <p>Coffee Varieties</p>
+                    </div>
+                    <div class="stat">
+                        <h2>500+</h2>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat">
+                        <h2>5★</h2>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opening Hours Section -->
+    <section class="hours" id="hours">
+        <div class="section-header">
+            <p class="section-tag">Plan Your Visit</p>
+            <h2>Opening <span>Hours</span></h2>
+            <p class="section-desc">Come visit us — we're always ready to brew your perfect cup.</p>
+        </div>
+        <div class="hours-grid">
+            <div class="hours-card reveal">
+                <div class="hours-icon"><i class="fa-solid fa-sun"></i></div>
+                <h3>Monday – Friday</h3>
+                <p class="hours-time">7:00 AM – 9:00 PM</p>
+                <span class="hours-badge open">Open Today</span>
+            </div>
+            <div class="hours-card reveal">
+                <div class="hours-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <h3>Saturday</h3>
+                <p class="hours-time">8:00 AM – 10:00 PM</p>
+                <span class="hours-badge open">Weekend Special</span>
+            </div>
+            <div class="hours-card reveal">
+                <div class="hours-icon"><i class="fa-solid fa-moon"></i></div>
+                <h3>Sunday</h3>
+                <p class="hours-time">9:00 AM – 8:00 PM</p>
+                <span class="hours-badge rest">Rest Day Hours</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <p class="section-tag">Get In Touch</p>
+            <h1 class="heading">Contact <span>Us</span></h1>
+            <p class="heading-description">We are always here for you...</p>
+        </div>
+        <div class="container">
+            <div class="contact-box reveal">
+                <div>
+                    <i class="fa-solid fa-envelope"></i>
+                    <h2>Email Address <br><span>Send email anytime</span></h2>
+                </div>
+                <div>
+                    <p><a href="javascript:void(0);" onclick="sendEmail('rodeeraker@icloud.com')">rodeeraker@icloud.com</a></p>
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+            </div>
+            <div class="contact-box reveal">
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h2>Address <br><span>Find Us</span></h2>
+                </div>
+                <div>
+                    <p><a href="https://maps.google.com/?q=Manila,%20Philippines" target="_blank">Manila, Philippines</a></p>
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+            </div>
+            <div class="contact-box reveal">
+                <div>
+                    <i class="fa-solid fa-phone"></i>
+                    <h2>Call Us <br><span>Call us anytime</span></h2>
+                </div>
+                <div>
+                    <p><a href="tel:09760027523">09760027523</a></p>
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="container">
+            <div class="footer-box">
+                <a href="#home" class="logo footer-logo">Rodee Cafe <span>.</span></a>
+                <p>Crafting moments, one cup at a time.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+                <p class="copyright">© 2025 Rodee Cafe. All rights reserved.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <p>Stay updated with our latest news</p>
+                <form id="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                    <button type="submit"><i class="fa-solid fa-right-long"></i></button>
+                </form>
+                <p class="newsletter-msg" id="newsletter-msg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" onclick="scrollToTop()">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="Script.js"></script>
+</body>
+</html>
